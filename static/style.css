@@ -63,3 +63,5 @@ button[type=reset],#wipe{border-color:transparent;background:transparent;color:v
 #marker{border:3px solid var(--paper);width:22px;height:22px;top:-5px;margin-left:-11px}
 tbody tr:hover{background:var(--bg)}
 td button{min-height:32px;padding:3px 12px}
+#history .row{margin-top:18px}
+footer{padding-bottom:48px}
