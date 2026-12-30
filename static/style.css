@@ -234,7 +234,8 @@ footer {
 [hidden] {
   display: none !important;
 }
-
+#history .row{margin-top:18px}
+footer{padding-bottom:48px}
 /* Smaller screens and print */
 @media (max-width: 800px) {
   main {
