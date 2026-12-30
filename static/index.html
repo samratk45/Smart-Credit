@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart-Credit: loan risk check</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap"><b class="brand">Smart-Credit</b><button type="button" id="theme">Dark mode</button></header>
+<div class="wrap">
+<h1>Will this loan be repaid?</h1>
+<p>Enter the applicant’s details to estimate the chance of default.</p>
+<main>
+<form class="panel" id="form">
+<fieldset><legend>Applicant</legend>
+<label>Age<input name="person_age" type="number" min="18" max="100" required></label>
+<label>Annual income<input name="person_income" type="number" min="1" step="any" required></label>
+<label>Home ownership<select name="person_home_ownership" required></select></label>
+<label>Years employed<input name="person_emp_length" type="number" min="0" max="60" step="any" required></label>
+</fieldset>
+<fieldset><legend>Loan</legend>
+<label>Purpose<select name="loan_intent" required></select></label>
+<label>Grade (A is best)<select name="loan_grade" required></select></label>
+<label>Amount<input name="loan_amnt" type="number" min="1" step="any" required></label>
+<label>Interest rate (%)<input name="loan_int_rate" type="number" min="0.1" max="100" step="any" required></label>
+<label>Loan as share of income<input id="share" readonly value="Calculated for you"></label>
+</fieldset>
+<fieldset><legend>Credit history</legend>
+<label>Defaulted before?<select name="cb_person_default_on_file" required></select></label>
+<label>Years of credit history<input name="cb_person_cred_hist_length" type="number" min="0" required></label>
+</fieldset>
+<div class="row"><button class="primary" id="go">Check risk</button><button type="button" data-sample="0">Try a safe example</button><button type="button" data-sample="1">Try a risky example</button><button type="reset">Clear</button></div>
+<div id="error" role="alert"></div>
+</form>
+<aside class="panel" aria-live="polite">
+<h2>Result</h2>
+<p id="empty">Fill in the form, or try an example, to see the result here.</p>
+<div id="result" hidden>
+<div id="verdict"></div>
+<div class="ruler" id="ruler"><i id="cut"></i><i id="marker"></i></div>
+<div class="scale"><span>0%</span><span>Chance of default</span><span>100%</span></div>
+<dl><dt>Default probability</dt><dd id="prob"></dd><dt>High-risk cut-off</dt><dd id="limit"></dd><dt>Loan share of income</dt><dd id="ratio"></dd></dl>
+<div class="row"><button type="button" onclick="print()">Print or save PDF</button></div>
+</div>
+</aside>
+</main>
+<section class="panel" id="history">
+<h2>Recent checks</h2>
+<p id="none">Your checks will be listed here. They stay in this browser.</p>
+<div class="scroll"><table hidden><thead><tr><th>Time</th><th>Amount</th><th>Grade</th><th>Probability</th><th>Result</th><th></th></tr></thead><tbody></tbody></table></div>
+<div class="row"><button type="button" id="csv">Download CSV</button><button type="button" id="wipe">Delete history</button></div>
+</section>
+<section class="panel"><h2>About the model</h2>
+<p>A calibrated XGBoost model. On 6,305 test applications it caught 87% of defaulters, and 68% of those it flagged did default. The cut-off is set low on purpose, because a missed default costs more than a false alarm.</p>
+</section>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
