@@ -10,7 +10,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder
 from xgboost import XGBClassifier
 
-# Cleaning (same as the notebook)
+# Cleaning
 df = pd.read_csv("credit_risk_dataset.csv").drop_duplicates()
 df = df[(df["person_age"] >= 18) & (df["person_age"] <= 100)]
 df = df[(df["person_emp_length"] <= df["person_age"]) & (df["person_emp_length"] <= 60)]
@@ -37,7 +37,7 @@ preprocessor = ColumnTransformer([
 
 neg, pos = np.bincount(y_train)
 
-# Best parameters from your random search
+# Best parameters
 model = Pipeline([
     ("preprocessor", preprocessor),
     ("classifier", XGBClassifier(
